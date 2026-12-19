@@ -1,4 +1,4 @@
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 """Approved contract definitions (owner, 2026-12-04).
 
 Synthetic only, no network, no model. 34 of 36 cases agree with the parser.

@@ -1,4 +1,4 @@
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 
 """Phase 4: provenance claims from an anchored export (shared provenance.v1)."""
 

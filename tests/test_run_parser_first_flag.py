@@ -1,4 +1,4 @@
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 
 """Phase 0 item 5: parser-first extract wired into run behind an OFF-by-default flag.
 

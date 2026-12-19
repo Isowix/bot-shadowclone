@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 
 """Run every review suite. unittest discover alone does not.
 

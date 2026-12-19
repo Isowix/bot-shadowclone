@@ -1,4 +1,4 @@
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 
 """Offline mocks for the synthetic quality batch. No network."""
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 
 """Packet-integrity regressions. Locked suites are not edited here."""
 

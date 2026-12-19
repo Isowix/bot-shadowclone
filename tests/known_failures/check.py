@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 """Compare the legacy review suites against the pinned list.
 
 Runs tests/run_review_suites.py, collects per-suite test counts, exit codes and

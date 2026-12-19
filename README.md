@@ -2,6 +2,8 @@
 
 # Shadowclone
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 Shadowclone is an open-source research project for a local roster of specialist agents that run on your own hardware. Each specialist would have its own notes, skills, and tools, and would escalate a gap instead of guessing. The long-term roster in `Shadowclone Build Plan.md` includes an engineer, network operations, web operations, an author, OSINT, and a librarian that writes a shared knowledge base.
 
 This repository holds **Milestone 1**, the first built stage: one headless, read-only evidence assistant, plus the offline tooling added since (a read-only tool menu and menu benchmark, synthetic quality batches, a wake benchmark, and leak guards). The later roster stages are planned, not built. Model loading is not decided, and no harness is selected. Docker is an option under review, not an installed runtime. The no-Docker line in the build plan is superseded; see `docs/architecture.md`.
@@ -141,3 +143,7 @@ This was not run. Do it later on a spare directory inside WSL. Leave CFD, GPU, L
 - `docs/acceptance-gates.md` — gates that are not on
 - `docs/schemas.md` — what each schema means
 - `fixtures/demo/` — synthetic files for the demo
+
+## License
+
+This repository's original work is licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (SPDX `LicenseRef-MITNC-1.0`). Copyright (c) 2026 bot-shadowclone contributors. Hash-pinned shared contract files and shared tools keep their existing license headers so the pins stay byte-identical across the companion repos.

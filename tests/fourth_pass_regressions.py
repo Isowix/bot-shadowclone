@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 
 """Fourth-pass regressions. The 27 recheck3 probes stay in recheck3_new_tests.py.
 

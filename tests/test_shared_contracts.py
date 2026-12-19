@@ -1,4 +1,4 @@
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 """Phase 1 shared contracts: pins, bot_id slug, manifest.sha256 vector, redaction,
 single-writer ownership, Tier 1 skill frontmatter, escalation bridge fields, and
 the private terms file staying out of git, bundles and exports.

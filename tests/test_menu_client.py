@@ -1,4 +1,4 @@
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 """Menu client against a FAKE local HTTP server only (127.0.0.1, ephemeral port)."""
 
 import io

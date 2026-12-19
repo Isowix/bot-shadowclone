@@ -1,4 +1,4 @@
-# Licensed under the Apache License, Version 2.0. See LICENSE.
+# Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See LICENSE.
 """Regression tests for review findings M1 and L1-L8 on the parser-first extractor."""
 
 import unittest
