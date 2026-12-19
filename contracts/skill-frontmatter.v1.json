@@ -1,0 +1,31 @@
+{
+ "contract": "skill_frontmatter.v1",
+ "schema_value": "shadowclone.skill.v1",
+ "description": "YAML-style frontmatter for Tier 1 skill notes (skills/<bot_id>/notes/*.md). snake_case. Tier 1 is skill notes only; Souls, Corrections and standing rules stay owner-locked.",
+ "required": [
+  "schema",
+  "bot_id",
+  "tier",
+  "writer",
+  "source",
+  "verified_by",
+  "review_by",
+  "updated"
+ ],
+ "optional_nullable": [
+  "escalation_id",
+  "task_class"
+ ],
+ "rules": {
+  "schema": "const shadowclone.skill.v1",
+  "bot_id": "naming.v1 bot_id",
+  "tier": "const 1",
+  "writer": "must equal the write_ownership.v1 writer for the note's folder",
+  "source": "one of escalation, execution, owner",
+  "verified_by": "non-empty: how it was verified (execution check, not the parent's say-so)",
+  "review_by": "YYYY-MM-DD",
+  "updated": "YYYY-MM-DD",
+  "escalation_id": "string or null; required non-null when source is escalation",
+  "task_class": "naming.v1 slug or null"
+ }
+}

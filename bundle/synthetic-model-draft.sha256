@@ -1,0 +1,8 @@
+# Unpack with tar -xf bundle/synthetic-model-draft.tar. No git required.
+7068842f4483e6b1dd0f4963d04851316573edf329a9401ae2e0bac2b698671c  synthetic_model/__init__.py
+40815cd70ed0282c73664d9da81bfe8c621c750ec65fa9bbb723628736643848  synthetic_model/draft.py
+1b78b2c2f46cf0209592e56482798932ed7446ce16c5e0259e87bee749a9a5c4  shadowclone/cli.py
+f4e6339fe9cd681afccb389addf57616224e1df85e7dd5fd84ad5de4db35012b  tests/test_model_draft.py
+fd52ab89439e18b511e5e00027b8564a1406f729729454eb413c3148ee58e4db  docs/synthetic-model-draft.md
+b249d7ddb8db65a4a4db98b104f986a58106b0a6d8d82ff145b20a18ae9b7708  fixtures/demo/supervisor_status.txt
+828f640d78d9d6e7ba27eb53b47686478fa27fd5d612771518702ab900c19e21  bundle/synthetic-model-draft.tar

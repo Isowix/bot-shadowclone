@@ -1,0 +1,15 @@
+{
+  "title": "Bot identity",
+  "schema_version": "shadowclone.bot.v1",
+  "description": "One bot. The id is not a provider or CLI name. instructionsPath and instructionsHash are null until an instructions file exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["botId", "name", "role", "instructionsPath", "instructionsHash"],
+  "properties": {
+    "botId": {"const": "evidence-assistant", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 63},
+    "name": {"type": "string"},
+    "role": {"type": "string"},
+    "instructionsPath": {"type": ["string", "null"]},
+    "instructionsHash": {"type": ["string", "null"]}
+  }
+}

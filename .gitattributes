@@ -1,0 +1,3 @@
+# Private files never enter git archive exports either (defense in depth; they are also git-ignored).
+/private/ export-ignore
+redaction-terms.json export-ignore

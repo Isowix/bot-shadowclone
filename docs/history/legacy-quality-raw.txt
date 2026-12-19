@@ -1,0 +1,73 @@
+======================================================================
+ERROR: test_fabricated_number_and_failed_status_are_not_success (tests.test_quality_batch.QualityBatchTests.test_fabricated_number_and_failed_status_are_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/agent/repos/shadowclone/tests/test_quality_batch.py", line 183, in test_fabricated_number_and_failed_status_are_not_success
+    result = run_quality_batch(
+             ^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/shadowclone/synthetic_model/quality.py", line 764, in run_quality_batch
+    http_status, payload = client("POST", url, body, TIMEOUT_SECONDS, headers)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/shadowclone/tests/test_quality_batch.py", line 178, in transport
+    case_id = missing["id"] if "no exit record" in document["messages"][1]["content"] else failed["id"]
+                                                   ~~~~~~~~^^^^^^^^^^^^
+KeyError: 'messages'
+
+======================================================================
+ERROR: test_request_budget_and_prompt_hide_the_answer_key (tests.test_quality_batch.QualityBatchTests.test_request_budget_and_prompt_hide_the_answer_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/agent/repos/shadowclone/tests/test_quality_batch.py", line 87, in test_request_budget_and_prompt_hide_the_answer_key
+    result = run_quality_batch(
+             ^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/shadowclone/synthetic_model/quality.py", line 764, in run_quality_batch
+    http_status, payload = client("POST", url, body, TIMEOUT_SECONDS, headers)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/agent/repos/shadowclone/tests/test_quality_batch.py", line 83, in transport
+    fixture = document["messages"][1]["content"]
+              ~~~~~~~~^^^^^^^^^^^^
+KeyError: 'messages'
+
+======================================================================
+FAIL: test_bad_request_stops_the_batch (tests.test_quality_http.HttpErrorTests.test_bad_request_stops_the_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/agent/repos/shadowclone/tests/test_quality_http.py", line 103, in test_bad_request_stops_the_batch
+    self.assertIn("rejected", row["http_diagnostic"])
+AssertionError: 'rejected' not found in 'unavailable'
+
+======================================================================
+FAIL: test_missing_body_stays_unknown_and_class_stays_on_status (tests.test_quality_http.HttpErrorTests.test_missing_body_stays_unknown_and_class_stays_on_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/agent/repos/shadowclone/tests/test_quality_http.py", line 138, in test_missing_body_stays_unknown_and_class_stays_on_status
+    self.assertEqual(row["http_diagnostic"], "unknown")
+AssertionError: 'unavailable' != 'unknown'
+- unavailable
++ unknown
+
+
+======================================================================
+FAIL: test_other_status_stays_http_error (tests.test_quality_http.HttpErrorTests.test_other_status_stays_http_error)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/agent/repos/shadowclone/tests/test_quality_http.py", line 131, in test_other_status_stays_http_error
+    self.assertIn("unprocessable", result["cases"][0]["http_diagnostic"])
+AssertionError: 'unprocessable' not found in 'unavailable'
+
+======================================================================
+FAIL: test_allowlisted_field_type_and_code_are_kept (tests.test_quality_privacy.DiagnosticPrivacyTests.test_allowlisted_field_type_and_code_are_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/agent/repos/shadowclone/tests/test_quality_privacy.py", line 75, in test_allowlisted_field_type_and_code_are_kept
+    self.assertEqual(row["http_diagnostic"], "field=input type=string code=invalid_type")
+AssertionError: 'unavailable' != 'field=input type=string code=invalid_type'
+- unavailable
++ field=input type=string code=invalid_type
+
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.057s
+
+FAILED (failures=4, errors=2)
+EXIT:1

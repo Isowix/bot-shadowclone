@@ -1,0 +1,42 @@
+{
+  "title": "Local config",
+  "schema_version": "shadowclone.config.v1",
+  "description": "Caller-supplied allowlist and an unset model slot. Not a trust root and not a network client.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "live_calls_enabled",
+    "note_writer_enabled",
+    "shell_enabled",
+    "url_fetch_enabled",
+    "model",
+    "limits",
+    "nodes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "shadowclone.config.v1"
+    },
+    "live_calls_enabled": {
+      "type": "boolean"
+    },
+    "note_writer_enabled": {
+      "type": "boolean"
+    },
+    "shell_enabled": {
+      "type": "boolean"
+    },
+    "url_fetch_enabled": {
+      "type": "boolean"
+    },
+    "model": {},
+    "limits": {},
+    "nodes": {
+      "type": "array"
+    },
+    "comment": {
+      "type": "string"
+    }
+  }
+}

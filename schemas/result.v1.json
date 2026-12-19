@@ -1,0 +1,70 @@
+{
+  "title": "Result",
+  "schema_version": "shadowclone.result.v1",
+  "description": "The one object this worker returns. A later UI reads the same fields and the export folder. Transport is files. modelRef is data and is not called.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ok",
+    "duplicate",
+    "interrupted",
+    "in_progress",
+    "spec_id",
+    "spec_sha256",
+    "bot",
+    "modelRef",
+    "transport",
+    "tools",
+    "run",
+    "events",
+    "approvals",
+    "escalation",
+    "skills",
+    "evidence",
+    "draft_note",
+    "decisions",
+    "errors",
+    "export",
+    "evidence_meaning"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "shadowclone.result.v1"
+    },
+    "ok": {},
+    "duplicate": {},
+    "interrupted": {},
+    "in_progress": {},
+    "spec_id": {},
+    "spec_sha256": {},
+    "bot": {
+      "$comment": "shadowclone.bot.v1"
+    },
+    "modelRef": {},
+    "transport": {},
+    "tools": {},
+    "run": {
+      "$comment": "shadowclone.run.v1"
+    },
+    "events": {},
+    "approvals": {},
+    "escalation": {
+      "$comment": "shadowclone.escalation.v1, or null"
+    },
+    "skills": {},
+    "evidence": {
+      "$comment": "shadowclone.evidence.v1, or null"
+    },
+    "draft_note": {
+      "$comment": "shadowclone.draft_note.v1, or null"
+    },
+    "decisions": {},
+    "errors": {},
+    "export": {},
+    "evidence_meaning": {},
+    "parser_first_extraction": {
+      "$comment": "present only with --parser-first-extract (opt-in flag)"
+    }
+  }
+}

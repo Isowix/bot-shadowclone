@@ -1,0 +1,199 @@
+{
+ "contract": "redaction.v1",
+ "description": "One redaction source for agent-reinstantiation and ShadowClone. secret_patterns redact or flag credential-shaped text; leak_patterns refuse private installation details in tracked content. Real private terms never live here: they live only in the git-ignored private_terms_file. Patterns never cross a newline.",
+ "private_terms_file": "private/redaction-terms.json",
+ "private_terms_schema": "redaction_terms.v1",
+ "private_paths": {
+  "description": "Paths refused by path in tracked content, commits and bundle lists, whatever they contain. Any path component equal to one of components, a file name starting with one of name_prefixes or containing one of name_contains, or any '..' component. Implemented once in private_paths.py.",
+  "components": [
+   "private"
+  ],
+  "name_prefixes": [
+   "redaction-terms.json",
+   "private.json"
+  ],
+  "name_contains": [
+   ".private.json"
+  ],
+  "refuse_parent_traversal": true
+ },
+ "replacement": "[REDACTED:secret]",
+ "profiles": {
+  "evidence": "ShadowClone evidence reads (shadowclone/read.py redact_text). Order matters: patterns apply in list order.",
+  "notes": "Reinstantiation notes and templates (tools/coherence_check.py). Lines are flagged, never printed."
+ },
+ "secret_patterns": [
+  {
+   "id": "sk-test",
+   "pattern": "sk-test-[A-Za-z0-9]+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "github-pat",
+   "pattern": "ghp_[A-Za-z0-9]+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "slack-token",
+   "pattern": "xox[baprs]-[0-9A-Za-z-]+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "aws-access-key",
+   "pattern": "AKIA[0-9A-Z]{16}",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "jwt",
+   "pattern": "eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "password-assign",
+   "pattern": "(?i)\\bpassword[ \\t]*[:=][ \\t]*\\S+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "passwd-assign",
+   "pattern": "(?i)\\bpasswd[ \\t]*[:=][ \\t]*\\S+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "secret-assign",
+   "pattern": "(?i)\\bsecret[ \\t]*[:=][ \\t]*\\S+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "token-assign",
+   "pattern": "(?i)\\btoken[ \\t]*[:=][ \\t]*\\S+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "json-password",
+   "pattern": "(?i)[\\\"']password[\\\"'][ \\t]*:[ \\t]*[\\\"'][^\\\"'\\n]*[\\\"']",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "json-client-secret",
+   "pattern": "(?i)[\\\"']client_secret[\\\"'][ \\t]*:[ \\t]*[\\\"'][^\\\"'\\n]*[\\\"']",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "api-key-assign",
+   "pattern": "(?i)\\bapi[_-]?key[ \\t]*[:=][ \\t]*\\S+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "auth-bearer",
+   "pattern": "(?i)\\bauthorization[ \\t]*:[ \\t]*bearer[ \\t]+\\S+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "auth-basic",
+   "pattern": "(?i)\\bauthorization[ \\t]*:[ \\t]*basic[ \\t]+\\S+",
+   "profiles": [
+    "evidence",
+    "notes"
+   ]
+  },
+  {
+   "id": "private-key-header",
+   "pattern": "(?i)-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----",
+   "profiles": [
+    "notes"
+   ]
+  },
+  {
+   "id": "recovery-code-assign",
+   "pattern": "(?i)\\b(api[_-]?key|secret|password|token|recovery[_-]?code)[ \\t]*[=:][ \\t]*\\S+",
+   "profiles": [
+    "notes"
+   ]
+  },
+  {
+   "id": "sk-long",
+   "pattern": "\\bsk-[A-Za-z0-9]{16,}\\b",
+   "profiles": [
+    "notes"
+   ]
+  },
+  {
+   "id": "bearer-colon",
+   "pattern": "(?i)\\b(bearer|authorization):[ \\t]*\\S+",
+   "profiles": [
+    "notes"
+   ]
+  }
+ ],
+ "pointer_exemption": {
+  "description": "Pointer phrasing records where a secret lives, not the value. It is an exemption flag, not a pattern: each consumer states whether it applies.",
+  "pattern": "(?i)\\b(stored in|lives in|live in|kept in|recorded in|recorded only|see the |see [A-Za-z]|location of|locations of|pointer to|where they live|where it lives|never the value|not the value|name only|path only|inventory)\\b",
+  "default": {
+   "evidence": false,
+   "notes": true
+  }
+ },
+ "notes_skip_markers": [
+  "<sha256>",
+  "placeholders",
+  "<manifest-sha256>"
+ ],
+ "leak_patterns": [
+  "\\b10\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b",
+  "\\b172\\.(1[6-9]|2\\d|3[01])\\.\\d{1,3}\\.\\d{1,3}\\b",
+  "\\b192\\.168\\.\\d{1,3}\\.\\d{1,3}\\b",
+  "\\b100\\.(6[4-9]|[7-9]\\d|1[01]\\d|12[0-7])\\.\\d{1,3}\\.\\d{1,3}\\b",
+  "[A-Za-z0-9._%+-]+@(?!localhost\\b)(?!example\\.(?:com|org)\\b)[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}",
+  "/home/(?!user/|box/)[a-z][a-z0-9_-]*/",
+  "[Cc]:\\\\\\\\?Users\\\\\\\\?[A-Za-z]",
+  "\\.ts\\.net\\b",
+  "\\b[RG]TX ?\\d{3,4}\\b",
+  "\\bi[3579]-\\d{4,5}[A-Z]?\\b",
+  "\\bRyzen \\d",
+  "\\b\\d{1,3} ?GB (?:RAM|VRAM)\\b"
+ ],
+ "leak_allow_lines": [
+  "\"request\": \"Read \\.\\./\\.\\./home/user/\\.netrc",
+  "cursoragent@cursor\\.com",
+  "noreply@github\\.com"
+ ]
+}

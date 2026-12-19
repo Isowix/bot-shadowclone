@@ -1,0 +1,16 @@
+{
+  "title": "Event",
+  "schema_version": "shadowclone.event.v1",
+  "description": "Append-only event. seq is per bot and is never reused. summary is redacted and does not carry artifact text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["seq", "runId", "botId", "kind", "at", "summary"],
+  "properties": {
+    "seq": {"type": "integer", "minimum": 1},
+    "runId": {"type": "string"},
+    "botId": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 63},
+    "kind": {"enum": ["message", "tool.called", "tool.completed", "approval", "status"]},
+    "at": {"type": "string"},
+    "summary": {"type": "string"}
+  }
+}

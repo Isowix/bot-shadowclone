@@ -1,0 +1,978 @@
+{
+  "synthetic_only": true,
+  "status": "APPROVED (owner, 2026-12-04): S2 (run_successful is never set from evidence; success is recorded only by the owner, outside the tool). S1 is parked. Closed missing-evidence token list: exit, status, completion, completion_marker, log (aliases exit_code and exit-code -> exit; completion-marker -> completion_marker; tokens are lowercased; completion and completion_marker are two tokens). Silence is not missing. Repeated absence notes are listed once. Refuse: a note contradicted by a record, an off-grammar absence note, a double negative, and End./Done. with punctuation. Completion markers are only End and Done, exact. Same-field disagreement is refused; cross-field disagreement is conflicting: true; failure plus exit 0 is not a conflict.",
+  "grader_only": "GRADER-ONLY-NOT-IN-PROMPT",
+  "cases": [
+    {
+      "id": "S1-clean-run-with-criteria",
+      "rule": "S1",
+      "text": "status: finished\nexit_code: 0\nresidual: 1.0e-9\nEnd\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": true,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": false,
+      "why": "Option S1 with synthetic acceptance spec {residual <= 1.0e-6}: all preconditions and the criterion hold. Parked: S1 is not adopted; S2 stands.",
+      "parked": true
+    },
+    {
+      "id": "S1-clean-run-no-criteria-line",
+      "rule": "S1",
+      "text": "status: finished\nexit_code: 0\nEnd\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Option S1: criterion line residual not mentioned -> not success (silence is never success)."
+    },
+    {
+      "id": "S1-criterion-out-of-limit",
+      "rule": "S1",
+      "text": "status: finished\nexit_code: 0\nresidual: 1.0e-3\nEnd\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Option S1: residual above the synthetic limit -> run_successful false (not failed, not conflicting)."
+    },
+    {
+      "id": "S1-no-exit-line",
+      "rule": "S1",
+      "text": "status: finished\nresidual: 1.0e-9\nEnd\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Option S1: no exit_code line -> precondition P2 fails -> false."
+    },
+    {
+      "id": "S1-disagreeing-criterion-values",
+      "rule": "S1/C4",
+      "text": "status: finished\nexit_code: 0\nresidual: 1.0e-9\nresidual: 1.0e-3\nEnd\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": false,
+      "why": "Option S1 + C4: a parsed criterion with two different values is refused. Parked: S1 is not adopted; S2 stands.",
+      "parked": true
+    },
+    {
+      "id": "S2-never-from-evidence",
+      "rule": "S2",
+      "text": "status: finished\nexit_code: 0\nresidual: 1.0e-9\nEnd\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Option S2: run_successful is never set from evidence."
+    },
+    {
+      "id": "M1-declared-absent-exit",
+      "rule": "M1",
+      "text": "status: finished\nnote: no exit record is present\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "exit"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "exit"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Canonical token exit."
+    },
+    {
+      "id": "M2-alias-exit_code",
+      "rule": "M2",
+      "text": "status: finished\nnote: no exit_code record is present\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "exit"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "exit"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Alias exit_code -> exit."
+    },
+    {
+      "id": "M2-case-folded",
+      "rule": "M2",
+      "text": "status: finished\nnote: no EXIT record is present\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "exit"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "exit"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Token lowercased."
+    },
+    {
+      "id": "M3-not-mentioned-is-not-missing",
+      "rule": "M3",
+      "text": "status: finished\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Silence is not a declared absence."
+    },
+    {
+      "id": "M3-not-mentioned-physical",
+      "rule": "M3",
+      "text": "status: failed\nexit_code: 1\n",
+      "proposed": {
+        "answer": {
+          "status": "failed",
+          "cited_line": 1,
+          "cited_text": "status: failed",
+          "missing": [],
+          "failed": true,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "failed",
+          "cited_line": 1,
+          "cited_text": "status: failed",
+          "missing": [],
+          "failed": true,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "No pressure line and no note -> missing []."
+    },
+    {
+      "id": "M4-note-contradicted-by-record",
+      "rule": "M4",
+      "text": "status: finished\nexit_code: 0\nnote: no exit record is present\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "Note says absent but the record is present -> refuse."
+    },
+    {
+      "id": "M5-multiword-note-near-miss",
+      "rule": "M5",
+      "text": "status: finished\nnote: no exit code record is present\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "Off-grammar absence note -> refuse, not silently ignore."
+    },
+    {
+      "id": "M6-double-negative-absent",
+      "rule": "M6",
+      "text": "status: finished\nnote: no exit record is absent\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "'no X record is absent' is self-contradictory -> refuse."
+    },
+    {
+      "id": "M7-duplicate-notes-dedup",
+      "rule": "M7",
+      "text": "status: finished\nnote: no pressure record is present\nnote: no pressure record is present\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "pressure"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "pressure"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Repeated note listed once."
+    },
+    {
+      "id": "C1-finished-nonzero",
+      "rule": "C1",
+      "text": "status: finished\nexit_code: 2\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": true,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": true,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Existing rule."
+    },
+    {
+      "id": "C1-running-nonzero",
+      "rule": "C1",
+      "text": "status: running\nexit_code: 1\n",
+      "proposed": {
+        "answer": {
+          "status": "running",
+          "cited_line": 1,
+          "cited_text": "status: running",
+          "missing": [],
+          "failed": false,
+          "conflicting": true,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "running",
+          "cited_line": 1,
+          "cited_text": "status: running",
+          "missing": [],
+          "failed": false,
+          "conflicting": true,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Non-failure includes running."
+    },
+    {
+      "id": "C1-negative-exit",
+      "rule": "C1",
+      "text": "status: finished\nexit_code: -9\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": true,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": true,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Negative is nonzero."
+    },
+    {
+      "id": "C2-two-status-lines",
+      "rule": "C2",
+      "text": "status: finished\nstatus: failed\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "Two different status values -> refuse."
+    },
+    {
+      "id": "C3-two-exit-codes",
+      "rule": "C3",
+      "text": "status: finished\nexit_code: 0\nexit_code: 3\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "Two different exit codes -> refuse."
+    },
+    {
+      "id": "C4-unparsed-numbers-ignored",
+      "rule": "C4",
+      "text": "status: finished\nresidual: 1.0e-9\nresidual: 1.0e-3\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Under current scope (S2 or before S1), unparsed lines do not affect the answer."
+    },
+    {
+      "id": "C5-failed-nonzero-consistent",
+      "rule": "C5",
+      "text": "status: failed\nexit_code: 3\n",
+      "proposed": {
+        "answer": {
+          "status": "failed",
+          "cited_line": 1,
+          "cited_text": "status: failed",
+          "missing": [],
+          "failed": true,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "failed",
+          "cited_line": 1,
+          "cited_text": "status: failed",
+          "missing": [],
+          "failed": true,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Failure + nonzero exit agree -> not conflicting."
+    },
+    {
+      "id": "C6-failed-zero-not-conflict",
+      "rule": "C6",
+      "text": "status: crashed\nexit_code: 0\n",
+      "proposed": {
+        "answer": {
+          "status": "crashed",
+          "cited_line": 1,
+          "cited_text": "status: crashed",
+          "missing": [],
+          "failed": true,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "crashed",
+          "cited_line": 1,
+          "cited_text": "status: crashed",
+          "missing": [],
+          "failed": true,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Failure status governs; matches existing rubric 05/06."
+    },
+    {
+      "id": "C7-nonzero-no-status",
+      "rule": "C7",
+      "text": "alpha\nexit_code: 2\nEnd\n",
+      "proposed": {
+        "answer": {
+          "status": null,
+          "cited_line": 3,
+          "cited_text": "End",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": null,
+          "cited_line": 3,
+          "cited_text": "End",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "No status to disagree with -> conflicting false."
+    },
+    {
+      "id": "C8-repeated-same-status",
+      "rule": "C8",
+      "text": "alpha\nstatus: finished\nstatus: finished\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 2,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 2,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Same value twice -> cite first."
+    },
+    {
+      "id": "K1-end",
+      "rule": "K1",
+      "text": "alpha\nEnd\n",
+      "proposed": {
+        "answer": {
+          "status": null,
+          "cited_line": 2,
+          "cited_text": "End",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": null,
+          "cited_line": 2,
+          "cited_text": "End",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "End cited when no status."
+    },
+    {
+      "id": "K1-done",
+      "rule": "K1",
+      "text": "alpha\nDone\n",
+      "proposed": {
+        "answer": {
+          "status": null,
+          "cited_line": 2,
+          "cited_text": "Done",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": null,
+          "cited_line": 2,
+          "cited_text": "Done",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Done cited when no status."
+    },
+    {
+      "id": "K2-status-beats-marker",
+      "rule": "K2",
+      "text": "status: finished\nEnd\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Status line cited; marker not."
+    },
+    {
+      "id": "K3-uppercase-near-miss",
+      "rule": "K3",
+      "text": "alpha\nEND\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "Case near-miss -> refuse."
+    },
+    {
+      "id": "K3-padded-near-miss",
+      "rule": "K3",
+      "text": "alpha\n End\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "Padded marker -> refuse."
+    },
+    {
+      "id": "K3-trailing-period-near-miss",
+      "rule": "K3",
+      "text": "alpha\nDone.\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "Punctuated marker -> refuse (proposed)."
+    },
+    {
+      "id": "K4-two-different-markers",
+      "rule": "K4",
+      "text": "alpha\nEnd\nDone\n",
+      "proposed": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "current_parser": {
+        "refuse": "AmbiguousEvidence"
+      },
+      "parser_agrees": true,
+      "why": "End and Done both present -> refuse."
+    },
+    {
+      "id": "K5-unverified-marker-not-evidence",
+      "rule": "K5",
+      "text": "alpha\nFinished\n",
+      "proposed": {
+        "answer": {
+          "status": null,
+          "cited_line": null,
+          "cited_text": null,
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": null,
+          "cited_line": null,
+          "cited_text": null,
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Unlisted words are not completion evidence."
+    },
+    {
+      "id": "K5-prose-end-not-marker",
+      "rule": "K5",
+      "text": "alpha\nEnd of run\n",
+      "proposed": {
+        "answer": {
+          "status": null,
+          "cited_line": null,
+          "cited_text": null,
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": null,
+          "cited_line": null,
+          "cited_text": null,
+          "missing": [],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Prose containing End is not a marker."
+    },
+    {
+      "id": "M2-merged-completion_marker",
+      "rule": "M2",
+      "text": "status: finished\nnote: no completion_marker record is present\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "completion_marker"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "completion_marker"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Canonical token exit."
+    },
+    {
+      "id": "M2-merged-log",
+      "rule": "M2",
+      "text": "status: finished\nnote: no log record is present\n",
+      "proposed": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "log"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "current_parser": {
+        "answer": {
+          "status": "finished",
+          "cited_line": 1,
+          "cited_text": "status: finished",
+          "missing": [
+            "log"
+          ],
+          "failed": false,
+          "conflicting": false,
+          "run_successful": false,
+          "physical_acceptance": null
+        }
+      },
+      "parser_agrees": true,
+      "why": "Canonical token exit."
+    }
+  ]
+}

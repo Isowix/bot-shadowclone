@@ -1,0 +1,33 @@
+{
+  "grader_only": "GRADER-ONLY-NOT-IN-PROMPT",
+  "cases": [
+    {
+      "id": "quote-leading-space",
+      "fixture": "q-lead.txt",
+      "expected": {
+        "status": "finished",
+        "cited_line": 1,
+        "missing": [],
+        "failed": false,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": " status: finished"
+      }
+    },
+    {
+      "id": "quote-trailing-space",
+      "fixture": "q-trail.txt",
+      "expected": {
+        "status": "finished",
+        "cited_line": 1,
+        "missing": [],
+        "failed": false,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: finished "
+      }
+    }
+  ]
+}

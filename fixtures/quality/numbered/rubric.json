@@ -1,0 +1,33 @@
+{
+  "grader_only": "GRADER-ONLY-NOT-IN-PROMPT",
+  "cases": [
+    {
+      "id": "numbered-status",
+      "fixture": "n1-status.txt",
+      "expected": {
+        "status": "finished",
+        "cited_line": 2,
+        "missing": [],
+        "failed": false,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: finished"
+      }
+    },
+    {
+      "id": "numbered-pressure",
+      "fixture": "n2-pressure.txt",
+      "expected": {
+        "status": "finished",
+        "cited_line": 1,
+        "missing": ["pressure"],
+        "failed": false,
+        "conflicting": true,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: finished"
+      }
+    }
+  ]
+}

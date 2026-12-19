@@ -1,0 +1,5 @@
+# Unpack with tar -xf bundle/stale-return.tar. No git required.
+200d5e0c5a1bd0b3f214e5df14254cb5278a2bb6a935795a2d2f523a73a8a7b0  docs/stale-return-report.md
+9ab6bf10832ca2b85cd14c299b1837b71934f270fd2e40e2034d250a2a11ce31  tests/packet_integrity_regressions.py
+08135bdb73829c0229133b4f07a233001e54df361f564454f1002a83f3ae7900  shadowclone/pipeline.py
+e391860dc890fc60719f9576d8fcff7d6fa1de45f204c978f46f1b3b5f6f2fb0  bundle/stale-return.tar

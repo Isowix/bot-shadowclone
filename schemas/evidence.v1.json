@@ -1,0 +1,35 @@
+{
+  "title": "Evidence packet",
+  "schema_version": "shadowclone.evidence.v1",
+  "description": "Distinct evidence fields. Unknowns are null. physical_acceptance is always null.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "spec_id",
+    "spec_sha256",
+    "fields",
+    "numerical_fit",
+    "physical_acceptance",
+    "conflicts",
+    "completeness",
+    "artifacts",
+    "human_notes",
+    "draft_only"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "shadowclone.evidence.v1"
+    },
+    "spec_id": {},
+    "spec_sha256": {},
+    "fields": {},
+    "numerical_fit": {},
+    "physical_acceptance": {},
+    "conflicts": {},
+    "completeness": {},
+    "artifacts": {},
+    "human_notes": {},
+    "draft_only": {}
+  }
+}

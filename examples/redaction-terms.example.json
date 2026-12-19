@@ -1,0 +1,38 @@
+{
+ "schema": "redaction_terms.v1",
+ "note": "EXAMPLE with placeholders. Copy to private/redaction-terms.json (git-ignored) and fill in. Shared with agent-reinstantiation: same file name and schema there (that repo reads only 'terms'). Never commit the real file.",
+ "terms": [
+  "<real host names>",
+  "<bot names>",
+  "<account names>",
+  "<personal names>"
+ ],
+ "installation": {
+  "owner": {
+   "name": "<owner>",
+   "github_owner": "<github-owner>",
+   "repo": "<github-owner>/shadowclone"
+  },
+  "parent_bot": {
+   "name": "<parent-bot>",
+   "decided_by_id": "parent-bot"
+  },
+  "model_server": {
+   "host": "model-host.example",
+   "port": 1235
+  },
+  "nodes": [
+   {
+    "id": "<real-node-id>",
+    "placeholder_id": "agent-host",
+    "hardware": "<cpu, ram, gpu>"
+   },
+   {
+    "id": "<real-node-id>",
+    "placeholder_id": "workstation",
+    "hardware": "<cpu, ram, gpu>"
+   }
+  ],
+  "main_pc": "<gpu, ram>"
+ }
+}

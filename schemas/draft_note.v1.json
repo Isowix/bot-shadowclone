@@ -1,0 +1,29 @@
+{
+  "title": "Draft note",
+  "schema_version": "shadowclone.draft_note.v1",
+  "description": "Draft markdown returned in the result. writer is disabled. Human notes stay on their own field.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "spec_id",
+    "draft",
+    "writer",
+    "human_notes",
+    "human_notes_sha256",
+    "human_interpretation",
+    "markdown"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "shadowclone.draft_note.v1"
+    },
+    "spec_id": {},
+    "draft": {},
+    "writer": {},
+    "human_notes": {},
+    "human_notes_sha256": {},
+    "human_interpretation": {},
+    "markdown": {}
+  }
+}

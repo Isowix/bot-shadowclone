@@ -1,0 +1,93 @@
+{
+ "contract": "redaction.v1",
+ "lines": [
+  {
+   "text": "password: hunter2-fixture",
+   "evidence": true,
+   "notes": true
+  },
+  {
+   "text": "Password is stored in the vault entry, never the value",
+   "evidence": false,
+   "notes": false
+  },
+  {
+   "text": "password: stored in the team vault",
+   "evidence": true,
+   "notes": false
+  },
+  {
+   "text": "recovery_code = fixture-123",
+   "evidence": false,
+   "notes": true
+  },
+  {
+   "text": "authorization: fixture-abc",
+   "evidence": false,
+   "notes": true
+  },
+  {
+   "text": "Authorization: Bearer fixture.abc",
+   "evidence": true,
+   "notes": true
+  },
+  {
+   "text": "sk-test-FIXTURE",
+   "evidence": true,
+   "notes": true
+  },
+  {
+   "text": "token_budget: 4000",
+   "evidence": false,
+   "notes": false
+  },
+  {
+   "text": "plain text with nothing secret",
+   "evidence": false,
+   "notes": false
+  }
+ ],
+ "leak": [
+  {
+   "parts": [
+    "host at 192",
+    ".168.0.12"
+   ],
+   "hit": true
+  },
+  {
+   "parts": [
+    "mail someone",
+    "@example.com"
+   ],
+   "hit": false
+  },
+  {
+   "parts": [
+    "mail a.person",
+    "@corp-mail.test.org"
+   ],
+   "hit": true
+  },
+  {
+   "parts": [
+    "path /home/user/.netrc"
+   ],
+   "hit": false
+  },
+  {
+   "parts": [
+    "an RT",
+    "X 4090 card"
+   ],
+   "hit": true
+  },
+  {
+   "parts": [
+    "placeholder model-host.example"
+   ],
+   "hit": false
+  }
+ ],
+ "note": "Leak samples are stored as parts to join, so this file itself stays clean for the leak scan."
+}

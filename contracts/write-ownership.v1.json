@@ -1,0 +1,59 @@
+{
+ "contract": "write_ownership.v1",
+ "description": "Exactly one writer per path. Directory entries end with '/'. <bot_id> is the only placeholder. Tier 1 = skill notes only (automatic, logged appends). Tier 2 = owner-locked (Soul, Corrections, standing rules). Logical paths relative to the notes-store root, not install paths.",
+ "writers": [
+  "owner",
+  "librarian",
+  "bot"
+ ],
+ "paths": [
+  {
+   "path": "bots/<bot_id>/soul.md",
+   "tier": 2,
+   "writer": "owner",
+   "mode": "owner-approved edit, locked"
+  },
+  {
+   "path": "Corrections.md",
+   "tier": 2,
+   "writer": "owner",
+   "mode": "owner-approved edit; shared by all bots"
+  },
+  {
+   "path": "bots/<bot_id>/standing-rules.md",
+   "tier": 2,
+   "writer": "owner",
+   "mode": "owner-approved edit"
+  },
+  {
+   "path": "bots/<bot_id>/handoff.md",
+   "tier": null,
+   "writer": "owner",
+   "mode": "rewritten with every Soul upgrade, owner-approved"
+  },
+  {
+   "path": "manifest.sha256",
+   "tier": null,
+   "writer": "owner",
+   "mode": "snapshot manifest at the notes-store root, regenerated at lock; never lists itself"
+  },
+  {
+   "path": "skills/<bot_id>/notes/",
+   "tier": 1,
+   "writer": "librarian",
+   "mode": "append-only, logged"
+  },
+  {
+   "path": "journal/<bot_id>/",
+   "tier": null,
+   "writer": "bot",
+   "mode": "append-only runtime journal of that bot"
+  },
+  {
+   "path": "escalations/<bot_id>/",
+   "tier": null,
+   "writer": "bot",
+   "mode": "append-only stored packets; data, no write-back"
+  }
+ ]
+}

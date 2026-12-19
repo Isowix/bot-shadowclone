@@ -1,0 +1,6 @@
+{
+  "criteria": [
+    {"id": "residual-below-threshold", "met": true}
+  ],
+  "numerical_fit": {"metric": "l2-residual", "value": 1e-6}
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Approval row",
+  "schema_version": "shadowclone.approval.v1",
+  "description": "One observation that a tool ran. status observed means this process ran an enabled tool. It is not an external grant. allow-once and decidedBy person are not written. always-allow stays pending and does not run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["requestId", "runId", "botId", "toolId", "summary", "status", "decidedBy"],
+  "properties": {
+    "requestId": {"type": "string"},
+    "runId": {"type": "string"},
+    "botId": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 63},
+    "toolId": {"type": "string"},
+    "summary": {"type": "string"},
+    "status": {"enum": ["pending", "observed", "deny"]},
+    "decidedBy": {"enum": ["policy", null]}
+  }
+}

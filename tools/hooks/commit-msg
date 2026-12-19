@@ -1,0 +1,4 @@
+#!/bin/sh
+# Leak guard for the commit message and the author/committer identity.
+# Installed with the pre-commit hook:  git config core.hooksPath tools/hooks
+exec python3 "$(git rev-parse --show-toplevel)/tools/leak_check.py" --message "$1"

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.shadowclone-state/
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Private installation details: never commit.
+/private/
+*.private.json*
+/private.json*
+**/redaction-terms.json
+**/redaction-terms.json.*
+!examples/redaction-terms.example.json

@@ -1,0 +1,147 @@
+{
+ "contract": "provenance.v1",
+ "note": "Shared vector: both repos' provenance.py must give the same status or the same refusal. Judged at 'now' against 'manifest'. 'blocks' cases are whole notes: claims counted, or refused when a fence is malformed or a near-miss.",
+ "now": "2026-12-04T22:00:00Z",
+ "manifest": {
+  "logs/run-1.md": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "logs/run-2.md": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "private/x.md": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+ },
+ "cases": [
+  {
+   "name": "fresh",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "status": "fresh"
+  },
+  {
+   "name": "stale digest",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "status": "stale"
+  },
+  {
+   "name": "unknown source",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/other.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "status": "unknown_source"
+  },
+  {
+   "name": "private source listed in manifest",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"private/x.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "status": "unknown_source"
+  },
+  {
+   "name": "expired",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": \"2026-12-02T00:00:00Z\"}",
+   "status": "expired"
+  },
+  {
+   "name": "not yet expired",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": \"2026-12-31T00:00:00Z\"}",
+   "status": "fresh"
+  },
+  {
+   "name": "future dated",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-05T00:00:00Z\", \"expires\": null}",
+   "status": "future_dated"
+  },
+  {
+   "name": "run id",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": \"TEST61\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "status": "fresh"
+  },
+  {
+   "name": "extra key",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null, \"trust\": \"high\"}",
+   "problem": true
+  },
+  {
+   "name": "missing key",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\"}",
+   "problem": true
+  },
+  {
+   "name": "traversal",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"../x.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "problem": true
+  },
+  {
+   "name": "absolute",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"/etc/x\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "problem": true
+  },
+  {
+   "name": "backslash",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs\\\\x.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "problem": true
+  },
+  {
+   "name": "uppercase hex",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "problem": true
+  },
+  {
+   "name": "local time",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00\", \"expires\": null}",
+   "problem": true
+  },
+  {
+   "name": "expires before retrieved",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": \"2026-11-30T00:00:00Z\"}",
+   "problem": true
+  },
+  {
+   "name": "multi-line claim",
+   "line": "{\"claim\": \"a\\nb\", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "problem": true
+  },
+  {
+   "name": "empty claim",
+   "line": "{\"claim\": \"  \", \"source\": \"logs/run-1.md\", \"run_id\": null, \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "problem": true
+  },
+  {
+   "name": "bad run id",
+   "line": "{\"claim\": \"Solver run finished at step 400\", \"source\": \"logs/run-1.md\", \"run_id\": \"a b\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"retrieved_at\": \"2026-12-01T10:00:00Z\", \"expires\": null}",
+   "problem": true
+  },
+  {
+   "name": "not json",
+   "line": "claim: x",
+   "problem": true
+  }
+ ],
+ "blocks": [
+  {
+   "name": "exact fence",
+   "text": "```provenance\n{}\n```\n",
+   "lines": 1,
+   "problem": false
+  },
+  {
+   "name": "tilde fence",
+   "text": "~~~provenance\n{}\n~~~\n",
+   "lines": 1,
+   "problem": false
+  },
+  {
+   "name": "capitalised info string",
+   "text": "```Provenance\n{}\n```\n",
+   "problem": true
+  },
+  {
+   "name": "extra word",
+   "text": "```provenance json\n{}\n```\n",
+   "problem": true
+  },
+  {
+   "name": "unclosed",
+   "text": "```provenance\n{}\n",
+   "problem": true
+  },
+  {
+   "name": "other fence ignored",
+   "text": "```python\nx = 1\n```\n",
+   "lines": 0,
+   "problem": false
+  }
+ ]
+}

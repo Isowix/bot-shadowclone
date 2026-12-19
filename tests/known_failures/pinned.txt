@@ -1,0 +1,31 @@
+# Pinned results of tests/run_review_suites.py (legacy review suites).
+# Format: suite<TAB>kind<TAB>value
+# kind = ran (test count), exit (exit code), FAIL or ERROR (test method name).
+# Pinned 2026-11-29 on 6b85cd5. Any difference is a finding, not noise.
+milestone	ran	23
+milestone	exit	0
+adversarial	ran	50
+adversarial	exit	1
+adversarial	FAIL	test_F08_denied_journal_append_still_writes_journal_and_run_is_completed
+adversarial	FAIL	test_F10_approvals_are_self_issued_by_the_process
+adversarial	FAIL	test_F15_state_dir_may_overlap_evidence_root
+recheck	ran	33
+recheck	exit	1
+recheck	ERROR	test_V08b_journal_append_denied_writes_nothing_and_fails
+recheck	FAIL	test_V05b_same_config_changed_evidence_still_cached_documented_design
+recheck2-edited	ran	41
+recheck2-edited	exit	0
+recheck2-independent	ran	41
+recheck2-independent	exit	1
+recheck2-independent	FAIL	test_L01_same_config_evidence_change_returns_cached_result
+recheck2-independent	FAIL	test_L02_one_required_field_is_enough_for_complete_ok
+recheck2-independent	FAIL	test_L04_deny_path_still_touches_state_dir
+recheck2-independent	FAIL	test_L05_manifest_does_not_hash_itself_or_the_journal
+recheck2-independent	FAIL	test_L06_allow_once_rows_do_not_gate_or_authorize_anything
+recheck2-independent	FAIL	test_P14_manifest_hashes_match_and_tamper_repaired
+recheck3	ran	27
+recheck3	exit	0
+fourth-pass	ran	5
+fourth-pass	exit	0
+packet-integrity	ran	5
+packet-integrity	exit	0

@@ -1,0 +1,560 @@
+{
+ "contract": "manifest_sha256.v1",
+ "note": "Shared test vector. Both repos must produce exactly these entries and problems. Synthetic content only.",
+ "cases": [
+  {
+   "name": "canonical-ok",
+   "manifest_name": "manifest.sha256",
+   "text": "# comment\n\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md\na146690f5fda0ae2064d781150c7fb7c65fe68640f80187f691f4e8c17ed2a30  handoff.md\nb480478472e7a7b771117b3fa62e65953230703a5f83f427de420aa1d2a0ab34  bots/demo-bot/corrections.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [
+    [
+     "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa",
+     "soul.md"
+    ],
+    [
+     "a146690f5fda0ae2064d781150c7fb7c65fe68640f80187f691f4e8c17ed2a30",
+     "handoff.md"
+    ],
+    [
+     "b480478472e7a7b771117b3fa62e65953230703a5f83f427de420aa1d2a0ab34",
+     "bots/demo-bot/corrections.md"
+    ]
+   ],
+   "problems": [],
+   "verify": []
+  },
+  {
+   "name": "space-in-path-ok",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  Demo Soul.md\n",
+   "files": {
+    "Demo Soul.md": "alpha soul\n"
+   },
+   "entries": [
+    [
+     "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa",
+     "Demo Soul.md"
+    ]
+   ],
+   "problems": [],
+   "verify": []
+  },
+  {
+   "name": "uppercase-hex",
+   "manifest_name": "manifest.sha256",
+   "text": "07C8493F5BB3C03C6FBFB42C68CD9BB32762078C1BD37A6FF4029F27F27E2CFA  soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "uppercase-hex"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "single-space",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "not-canonical"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "binary-marker",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa *soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "not-canonical"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "name-first-legacy",
+   "manifest_name": "manifest.sha256",
+   "text": "soul.md: 07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "not-canonical"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "trailing-space",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md \n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "whitespace"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "crlf",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md\r\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "carriage-return"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "absolute-path",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  /etc/soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "path-absolute"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "drive-path",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  C:/soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "path-absolute"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "traversal",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ../soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  a/./soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  a//soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "path-traversal"
+    ],
+    [
+     2,
+     "path-traversal"
+    ],
+    [
+     3,
+     "path-traversal"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "backslash",
+   "manifest_name": "manifest.sha256",
+   "text": "b480478472e7a7b771117b3fa62e65953230703a5f83f427de420aa1d2a0ab34  bots\\demo-bot\\corrections.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "path-backslash"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "duplicate",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [
+    [
+     "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa",
+     "soul.md"
+    ]
+   ],
+   "problems": [
+    [
+     2,
+     "duplicate"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "self-listed",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md\na146690f5fda0ae2064d781150c7fb7c65fe68640f80187f691f4e8c17ed2a30  manifest.sha256\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [
+    [
+     "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa",
+     "soul.md"
+    ]
+   ],
+   "problems": [
+    [
+     2,
+     "self-listed"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "bom",
+   "manifest_name": "manifest.sha256",
+   "text": "\ufeff07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [
+    [
+     "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa",
+     "soul.md"
+    ]
+   ],
+   "problems": [
+    [
+     1,
+     "bom"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "mismatch-missing-placeholder",
+   "manifest_name": "manifest.sha256",
+   "text": "a146690f5fda0ae2064d781150c7fb7c65fe68640f80187f691f4e8c17ed2a30  soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  gone.md\n0000000000000000000000000000000000000000000000000000000000000000  handoff.md\n",
+   "files": {
+    "soul.md": "alpha soul\n",
+    "handoff.md": "handoff body\n",
+    "bots/demo-bot/corrections.md": "nested corrections\n"
+   },
+   "entries": [
+    [
+     "a146690f5fda0ae2064d781150c7fb7c65fe68640f80187f691f4e8c17ed2a30",
+     "soul.md"
+    ],
+    [
+     "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa",
+     "gone.md"
+    ],
+    [
+     "0000000000000000000000000000000000000000000000000000000000000000",
+     "handoff.md"
+    ]
+   ],
+   "problems": [],
+   "verify": [
+    [
+     "soul.md",
+     "mismatch"
+    ],
+    [
+     "gone.md",
+     "missing"
+    ],
+    [
+     "handoff.md",
+     "placeholder"
+    ]
+   ]
+  },
+  {
+   "name": "unicode-separator",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md\u2028x\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  so\u00a0ul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "path-invalid"
+    ],
+    [
+     2,
+     "path-invalid"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "self-listed-case",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  sub/MANIFEST.SHA256\n",
+   "files": {
+    "soul.md": "alpha soul\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "self-listed"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "vault-shape-dotslash-manifest-nested",
+   "manifest_name": "MANIFEST.sha256",
+   "text": "1b556f1c680cd97510f92d4890d6736fad731d2117622b272bbb6a9bff977319  ./README.md\n27626081e992bcea5499730af918d1197b9eae7abb46c876262c1974a5c16c3a  ./Concept Sketch.md\ne8c628edc9968ef0c668f54e0ba2636b35503357eb1aca0ddc828aeace432f67  ./data/run.json\nef3bc8099f5dfe381b72b3dbd04dc91557be71fa56659455e2aa3beb8d592d4b  ./data/SHA256SUMS\ncd1fafe3cc7f06f55ead3f0dce39300aca7a8911793e76fcdd327799c0709ac2  ./data/plot.svg\n",
+   "files": {
+    "README.md": "shelf readme\n",
+    "Concept Sketch.md": "sketch notes\n",
+    "data/run.json": "{\"a\": 1}\n",
+    "data/SHA256SUMS": "nested sums\n",
+    "data/plot.svg": "<svg/>\n"
+   },
+   "entries": [
+    [
+     "1b556f1c680cd97510f92d4890d6736fad731d2117622b272bbb6a9bff977319",
+     "README.md"
+    ],
+    [
+     "27626081e992bcea5499730af918d1197b9eae7abb46c876262c1974a5c16c3a",
+     "Concept Sketch.md"
+    ],
+    [
+     "e8c628edc9968ef0c668f54e0ba2636b35503357eb1aca0ddc828aeace432f67",
+     "data/run.json"
+    ],
+    [
+     "ef3bc8099f5dfe381b72b3dbd04dc91557be71fa56659455e2aa3beb8d592d4b",
+     "data/SHA256SUMS"
+    ],
+    [
+     "cd1fafe3cc7f06f55ead3f0dce39300aca7a8911793e76fcdd327799c0709ac2",
+     "data/plot.svg"
+    ]
+   ],
+   "problems": [],
+   "verify": []
+  },
+  {
+   "name": "vault-shape-dotslash-sha256sums",
+   "manifest_name": "SHA256SUMS",
+   "text": "264f1497580860d4381e24d976a63c1dd8965bc48eb729864cd484e9aa0eecc0  ./summary.md\nfe516722e7eaad0bcc77d508ca3154811e3c68f78c6755c6115377737b8ecbcc  ./figs/a.png\nb0288a6f7e3db598f01d239ffb9c6a1afe6bf1483286d36d025ae2b8fd41d992  ./figs/b.png\ncc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213  ./src/model.py\n",
+   "files": {
+    "summary.md": "summary\n",
+    "figs/a.png": "png-a\n",
+    "figs/b.png": "png-b\n",
+    "src/model.py": "print(1)\n"
+   },
+   "entries": [
+    [
+     "264f1497580860d4381e24d976a63c1dd8965bc48eb729864cd484e9aa0eecc0",
+     "summary.md"
+    ],
+    [
+     "fe516722e7eaad0bcc77d508ca3154811e3c68f78c6755c6115377737b8ecbcc",
+     "figs/a.png"
+    ],
+    [
+     "b0288a6f7e3db598f01d239ffb9c6a1afe6bf1483286d36d025ae2b8fd41d992",
+     "figs/b.png"
+    ],
+    [
+     "cc42155088fca5730758db72b2a5bca33112a941dfaa2d43098ec422ce4ea213",
+     "src/model.py"
+    ]
+   ],
+   "problems": [],
+   "verify": []
+  },
+  {
+   "name": "vault-shape-dotslash-deep",
+   "manifest_name": "SHA256SUMS",
+   "text": "331d26d6d8f862e46ba900811be8a7a1e4dbaa229b14c99becfd5e5151490d95  ./report.md\n3790cf74c1e9fd2ba3b90a19f52cb4ce7ed47d576f9536f46e4be081bf83415e  ./results/case1/forces.csv\ne504aee512604f727129d1f1a4384eb0e3c5b1a5704d4205e3e56177772941c5  ./results/case1/fields.npz\n1c844badd2562f3437420f9471131e405622984ec00661e6f2809b3dd3e32117  ./results/case2/forces.csv\nb0693dc92f76e08bf1485b3dd9b514a2e31dfd6f39422a6b60edb722671dc98f  ./viewer.html\n",
+   "files": {
+    "report.md": "report\n",
+    "results/case1/forces.csv": "t,f\n0,1\n",
+    "results/case1/fields.npz": "npz\n",
+    "results/case2/forces.csv": "t,f\n0,2\n",
+    "viewer.html": "<html></html>\n"
+   },
+   "entries": [
+    [
+     "331d26d6d8f862e46ba900811be8a7a1e4dbaa229b14c99becfd5e5151490d95",
+     "report.md"
+    ],
+    [
+     "3790cf74c1e9fd2ba3b90a19f52cb4ce7ed47d576f9536f46e4be081bf83415e",
+     "results/case1/forces.csv"
+    ],
+    [
+     "e504aee512604f727129d1f1a4384eb0e3c5b1a5704d4205e3e56177772941c5",
+     "results/case1/fields.npz"
+    ],
+    [
+     "1c844badd2562f3437420f9471131e405622984ec00661e6f2809b3dd3e32117",
+     "results/case2/forces.csv"
+    ],
+    [
+     "b0693dc92f76e08bf1485b3dd9b514a2e31dfd6f39422a6b60edb722671dc98f",
+     "viewer.html"
+    ]
+   ],
+   "problems": [],
+   "verify": []
+  },
+  {
+   "name": "dotslash-duplicate-after-normalise",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n"
+   },
+   "entries": [
+    [
+     "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa",
+     "soul.md"
+    ]
+   ],
+   "problems": [
+    [
+     2,
+     "duplicate"
+    ]
+   ],
+   "verify": []
+  },
+  {
+   "name": "dotslash-still-refused",
+   "manifest_name": "manifest.sha256",
+   "text": "07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ././soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./../soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./a/../soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  .//soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./MANIFEST.SHA256\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./a\\soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./C:/soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./.\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ../soul.md\n07c8493f5bb3c03c6fbfb42c68cd9bb32762078c1bd37a6ff4029f27f27e2cfa  ./ soul.md\n",
+   "files": {
+    "soul.md": "alpha soul\n"
+   },
+   "entries": [],
+   "problems": [
+    [
+     1,
+     "path-traversal"
+    ],
+    [
+     2,
+     "path-traversal"
+    ],
+    [
+     3,
+     "path-traversal"
+    ],
+    [
+     4,
+     "path-absolute"
+    ],
+    [
+     5,
+     "path-invalid"
+    ],
+    [
+     6,
+     "self-listed"
+    ],
+    [
+     7,
+     "path-backslash"
+    ],
+    [
+     8,
+     "path-absolute"
+    ],
+    [
+     9,
+     "path-traversal"
+    ],
+    [
+     10,
+     "path-traversal"
+    ],
+    [
+     11,
+     "path-invalid"
+    ]
+   ],
+   "verify": []
+  }
+ ]
+}

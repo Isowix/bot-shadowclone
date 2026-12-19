@@ -1,0 +1,25 @@
+{
+  "title": "Skill document",
+  "schema_version": "shadowclone.skill.v1",
+  "description": "Instructions only. No script field. Milestone 1 writes no skill documents and returns an empty list. Tier 1 skill notes carry this id in their frontmatter (schema: shadowclone.skill.v1) with the optional snake_case fields below; see contracts/skill-frontmatter.v1.json. Tier 1 is skill notes only.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "description", "path", "hash", "origin"],
+  "properties": {
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "path": {"type": "string"},
+    "hash": {"type": "string"},
+    "origin": {"enum": ["person", "worker"]},
+    "schema": {"const": "shadowclone.skill.v1"},
+    "bot_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 63},
+    "tier": {"const": 1},
+    "writer": {"type": "string"},
+    "source": {"enum": ["escalation", "execution", "owner"]},
+    "escalation_id": {"type": ["string", "null"]},
+    "task_class": {"type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "verified_by": {"type": "string", "minLength": 1},
+    "review_by": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "updated": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+  }
+}

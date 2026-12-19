@@ -1,0 +1,48 @@
+{
+ "contract": "naming.v1",
+ "valid": [
+  "demo-bot",
+  "evidence-assistant",
+  "a",
+  "bot2",
+  "net-ops-2"
+ ],
+ "invalid": [
+  "Demo-Bot",
+  "demo_bot",
+  "demo bot",
+  "-demo",
+  "demo-",
+  "demo--bot",
+  "",
+  "d\u00e9mo",
+  "demo.bot",
+  "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+ ],
+ "slugify": [
+  [
+   "Demo Bot",
+   "demo-bot"
+  ],
+  [
+   "Evidence assistant",
+   "evidence-assistant"
+  ],
+  [
+   "  Net_Ops 2 ",
+   "net-ops-2"
+  ],
+  [
+   "demo-bot",
+   "demo-bot"
+  ],
+  [
+   "D\u00e9mo",
+   null
+  ],
+  [
+   "***",
+   null
+  ]
+ ]
+}

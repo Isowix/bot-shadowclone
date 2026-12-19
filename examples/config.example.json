@@ -1,0 +1,32 @@
+{
+  "schema_version": "shadowclone.config.v1",
+  "comment": "Milestone 1 example. The model provider is unset. Live calls, the note writer, shell, and URL fetch are disabled. Future nodes are named only so an unknown or unavailable node has an explicit result. Nothing here is contacted.",
+  "live_calls_enabled": false,
+  "note_writer_enabled": false,
+  "shell_enabled": false,
+  "url_fetch_enabled": false,
+  "model": {
+    "provider": "",
+    "base_url": "",
+    "model_name": "",
+    "comment": "Unset provider slot. No server and no model are selected."
+  },
+  "limits": {
+    "max_artifact_bytes": 1048576,
+    "read_timeout_seconds": 2
+  },
+  "nodes": [
+    {
+      "id": "agent-host",
+      "transport": "unimplemented",
+      "available": false,
+      "comment": "Future agent host. hardware listed in the private config. Transport is not implemented and was not live-tested. Not contacted."
+    },
+    {
+      "id": "workstation",
+      "transport": "unimplemented",
+      "available": false,
+      "comment": "Future workstation. hardware listed in the private config. A later per-node authenticated transport is not implemented and was not live-tested. Not contacted."
+    }
+  ]
+}

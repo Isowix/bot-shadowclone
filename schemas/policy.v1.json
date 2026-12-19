@@ -1,0 +1,40 @@
+{
+  "title": "Local tool policy",
+  "schema_version": "shadowclone.policy.v1",
+  "description": "Optional file. deny and allow-once apply only to enabled tools. always-allow is left pending. A rule cannot enable a disabled or unknown tool. Each rule is exactly toolId and status (enforced by surface.load_policy).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "rules"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "shadowclone.policy.v1"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "toolId",
+          "status"
+        ],
+        "properties": {
+          "toolId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "deny",
+              "allow-once",
+              "always-allow"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

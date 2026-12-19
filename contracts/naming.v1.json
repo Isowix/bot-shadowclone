@@ -1,0 +1,13 @@
+{
+ "contract": "naming.v1",
+ "bot_id": {
+  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "max_length": 63,
+  "description": "Lowercase kebab slug. The one key for shadowclone.bot.v1 botId, Soul/Handoff frontmatter bot:, and the /bots/<bot_id>/ folder. Display names live in display_name / name, never in paths."
+ },
+ "bot_folder": "bots/<bot_id>/",
+ "field_case": {
+  "new": "snake_case",
+  "legacy_v1": "camelCase fields in shadowclone *.v1 schemas stay for back-compat only; new fields added to any cross-repo schema or frontmatter are snake_case"
+ }
+}

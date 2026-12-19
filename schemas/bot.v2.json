@@ -1,0 +1,17 @@
+{
+  "title": "Bot identity",
+  "schema_version": "shadowclone.bot.v2",
+  "description": "One bot, snake_case (naming.v1). bot_id is any lowercase kebab slug (v1 pinned it to evidence-assistant). instructions_path and instructions_sha256 are null until an instructions file exists; soul_version is null until the bot has a locked Soul. Not emitted yet: the runtime still writes bot.v1 for back-compat; shadowclone.packet.bot_v2_from_v1 converts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "bot_id", "display_name", "role", "instructions_path", "instructions_sha256", "soul_version"],
+  "properties": {
+    "schema_version": {"const": "shadowclone.bot.v2"},
+    "bot_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 63},
+    "display_name": {"type": "string", "minLength": 1},
+    "role": {"type": "string"},
+    "instructions_path": {"type": ["string", "null"]},
+    "instructions_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "soul_version": {"type": ["string", "null"], "pattern": "^\\d+(?:\\.\\d+)*$"}
+  }
+}

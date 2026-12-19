@@ -1,0 +1,4 @@
+status: failed
+exit_code: 0
+residual: 1.0e-9
+duration_seconds: 12

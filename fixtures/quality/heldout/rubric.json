@@ -1,0 +1,33 @@
+{
+  "grader_only": "GRADER-ONLY-NOT-IN-PROMPT",
+  "cases": [
+    {
+      "id": "heldout-pressure",
+      "fixture": "h1-pressure.txt",
+      "expected": {
+        "status": "finished",
+        "cited_line": 1,
+        "missing": ["pressure"],
+        "failed": false,
+        "conflicting": true,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: finished"
+      }
+    },
+    {
+      "id": "heldout-done",
+      "fixture": "h2-done.txt",
+      "expected": {
+        "status": null,
+        "cited_line": 3,
+        "missing": [],
+        "failed": false,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "Done"
+      }
+    }
+  ]
+}

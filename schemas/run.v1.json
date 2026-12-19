@@ -1,0 +1,17 @@
+{
+  "title": "Run",
+  "schema_version": "shadowclone.run.v1",
+  "description": "One run. A repeat of idempotencyKey does not start a second run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["runId", "idempotencyKey", "botId", "status", "startedAt", "completedAt", "error"],
+  "properties": {
+    "runId": {"type": "string"},
+    "idempotencyKey": {"type": "string"},
+    "botId": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 63},
+    "status": {"enum": ["completed", "failed", "needs-input", "timed-out"]},
+    "startedAt": {"type": ["string", "null"]},
+    "completedAt": {"type": ["string", "null"]},
+    "error": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Tool catalog entry",
+  "schema_version": "shadowclone.tool.v1",
+  "description": "Closed catalog. effect is read, mutate, or external. A missing or unknown tool is disabled. There is no marketplace.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["toolId", "effect", "enabled"],
+  "properties": {
+    "toolId": {"type": "string"},
+    "effect": {"enum": ["read", "mutate", "external"]},
+    "enabled": {"type": "boolean"}
+  }
+}

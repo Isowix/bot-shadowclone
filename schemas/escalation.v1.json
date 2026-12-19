@@ -1,0 +1,77 @@
+{
+  "title": "Escalation packet",
+  "schema_version": "shadowclone.escalation.v1",
+  "description": "One stored packet per finished run. It is data. destination and writeBackPath stay null (reserved; enforced null so a packet can never name a write target). It grants no tools. Bridge fields task_class, soul_version and flag_id (snake_case, optional, nullable) map one-to-one into the reinstantiation disagreement log (shadowclone.packet.disagreement_row); the runtime leaves them out (absent means null) so default output stays byte-identical.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "escalationId",
+    "botId",
+    "goal",
+    "attempts",
+    "failure",
+    "needed",
+    "status",
+    "writeBackPath",
+    "destination"
+  ],
+  "properties": {
+    "escalationId": {
+      "type": "string"
+    },
+    "botId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 63
+    },
+    "goal": {
+      "type": "string"
+    },
+    "attempts": {
+      "type": "array"
+    },
+    "failure": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "needed": {
+      "type": "array"
+    },
+    "status": {
+      "const": "stored"
+    },
+    "writeBackPath": {
+      "type": "null"
+    },
+    "destination": {
+      "type": "null"
+    },
+    "task_class": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 63,
+      "description": "Task class slug (naming.v1). Null until a class is assigned."
+    },
+    "soul_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d+(?:\\.\\d+)*$",
+      "description": "Soul version the bot ran under, e.g. 0.3. Null when the bot has no Soul yet."
+    },
+    "flag_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]+-\\d+$",
+      "description": "Disagreement-log flag id such as D-1 or F-1. Null until the owner files one."
+    }
+  }
+}

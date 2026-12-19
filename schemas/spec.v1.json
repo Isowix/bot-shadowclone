@@ -1,0 +1,17 @@
+{
+  "title": "Reviewer-presented spec",
+  "schema_version": "shadowclone.spec.v1",
+  "description": "Shape of a spec presented as input. It cannot approve itself, name a trust root, or set the profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "spec_id", "goal", "human_notes", "human_interpretation", "required_fields", "artifacts"],
+  "properties": {
+    "schema_version": {"const": "shadowclone.spec.v1"},
+    "spec_id": {"type": "string"},
+    "goal": {"type": "string"},
+    "human_notes": {"type": ["string", "null"]},
+    "human_interpretation": {"type": ["string", "null"]},
+    "required_fields": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {"type": "array"}
+  }
+}

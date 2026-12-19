@@ -1,0 +1,75 @@
+{
+  "title": "Lean return packet",
+  "schema_version": "shadowclone.return_packet.v1",
+  "description": "What a caller reads instead of the full result. Built only from a verified export folder (manifest.json against manifest.sha256, files against manifest.json). Raw artifacts stay in the export folder. Field separations are kept; a conflicting fact is null with conflicting true. decisions are null placeholders. There is no success field: success is recorded by the owner outside the tool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "spec_id", "spec_sha256", "export", "facts", "conflicts", "completeness", "decisions", "escalation", "draft_only"],
+  "properties": {
+    "schema_version": {"const": "shadowclone.return_packet.v1"},
+    "run_id": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "spec_id": {"type": "string"},
+    "spec_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["directory", "manifest_sha256", "integrity"],
+      "properties": {
+        "directory": {"type": "string"},
+        "manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "integrity": {"enum": ["self_consistent", "anchored"], "description": "anchored only when the caller supplied the manifest digest from outside the folder"}
+      }
+    },
+    "facts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supervisor_status", "end_line", "exit_code", "duration", "postprocessor_criteria"],
+      "properties": {
+        "supervisor_status": {"$ref": "#/definitions/fact"},
+        "end_line": {"$ref": "#/definitions/fact"},
+        "exit_code": {"$ref": "#/definitions/fact"},
+        "duration": {"$ref": "#/definitions/fact"},
+        "postprocessor_criteria": {"$ref": "#/definitions/fact"}
+      }
+    },
+    "conflicts": {"type": "array"},
+    "completeness": {"type": ["object", "null"]},
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["acceptance_change", "design_constraint_promotion", "next_test", "scientific_interpretation"],
+      "properties": {
+        "acceptance_change": {"type": "null"},
+        "design_constraint_promotion": {"type": "null"},
+        "next_test": {"type": "null"},
+        "scientific_interpretation": {"type": "null"}
+      }
+    },
+    "escalation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["escalation_id", "failure", "needed_count", "task_class", "soul_version", "flag_id"],
+      "properties": {
+        "escalation_id": {"type": ["string", "null"]},
+        "failure": {"type": ["string", "null"]},
+        "needed_count": {"type": "integer", "minimum": 0},
+        "task_class": {"type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+        "soul_version": {"type": ["string", "null"], "pattern": "^\\d+(?:\\.\\d+)*$"},
+        "flag_id": {"type": ["string", "null"], "pattern": "^[A-Z]+-\\d+$"}
+      }
+    },
+    "draft_only": {"const": true}
+  },
+  "definitions": {
+    "fact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "conflicting", "sources"],
+      "properties": {
+        "value": {},
+        "conflicting": {"type": "boolean"},
+        "sources": {"type": "array"}
+      }
+    }
+  }
+}

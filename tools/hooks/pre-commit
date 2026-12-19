@@ -1,0 +1,5 @@
+#!/bin/sh
+# Leak guard plus shared-contract check. Install once per clone:  git config core.hooksPath tools/hooks
+top="$(git rev-parse --show-toplevel)" || exit 1
+python3 "$top/tools/leak_check.py" --staged || exit 1
+exec python3 "$top/tools/contracts_check.py" --staged

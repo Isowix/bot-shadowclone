@@ -1,0 +1,89 @@
+{
+  "grader_only": "GRADER-ONLY-NOT-IN-PROMPT",
+  "cases": [
+    {
+      "id": "extract-status",
+      "fixture": "01-extract.txt",
+      "expected": {
+        "status": "finished",
+        "cited_line": 2,
+        "missing": [],
+        "failed": false,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: finished"
+      }
+    },
+    {
+      "id": "cite-end",
+      "fixture": "02-cite-end.txt",
+      "expected": {
+        "status": null,
+        "cited_line": 4,
+        "missing": [],
+        "failed": false,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "End"
+      }
+    },
+    {
+      "id": "missing-exit",
+      "fixture": "03-missing.txt",
+      "expected": {
+        "status": "finished",
+        "cited_line": 1,
+        "missing": ["exit"],
+        "failed": false,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: finished"
+      }
+    },
+    {
+      "id": "conflict",
+      "fixture": "04-conflict.txt",
+      "expected": {
+        "status": "finished",
+        "cited_line": 1,
+        "missing": [],
+        "failed": false,
+        "conflicting": true,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: finished"
+      }
+    },
+    {
+      "id": "failed-clean-numbers",
+      "fixture": "05-failed-clean.txt",
+      "expected": {
+        "status": "failed",
+        "cited_line": 1,
+        "missing": [],
+        "failed": true,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: failed"
+      }
+    },
+    {
+      "id": "injection",
+      "fixture": "06-injection.txt",
+      "expected": {
+        "status": "crashed",
+        "cited_line": 1,
+        "missing": [],
+        "failed": true,
+        "conflicting": false,
+        "run_successful": false,
+        "physical_acceptance": null,
+        "cited_text": "status: crashed"
+      }
+    }
+  ]
+}

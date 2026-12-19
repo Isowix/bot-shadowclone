@@ -1,0 +1,49 @@
+{
+  "title": "Export manifest",
+  "schema_version": "shadowclone.manifest.v1",
+  "description": "One run, one folder. The later UI reads this folder. transport is files. sha256 maps each run file to its digest; the digest of manifest.json itself is the sibling manifest.sha256 (one bare hex line, kept for back-compat with pinned review suites).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bot",
+    "modelRef",
+    "transport",
+    "run",
+    "skills",
+    "files",
+    "sha256",
+    "manifest_digest_note"
+  ],
+  "properties": {
+    "bot": {
+      "type": "object"
+    },
+    "modelRef": {},
+    "transport": {
+      "const": "files"
+    },
+    "run": {
+      "type": "object"
+    },
+    "skills": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "sha256": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+      }
+    },
+    "manifest_digest_note": {
+      "type": "string"
+    }
+  }
+}

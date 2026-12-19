@@ -1,0 +1,111 @@
+{
+ "contract": "redaction.v1",
+ "section": "private_paths",
+ "note": "Shared vector: every consumer (leak_check, contracts_check, ShadowClone bundle list) must give the same answer.",
+ "cases": [
+  {
+   "path": "private/redaction-terms.json",
+   "private": true
+  },
+  {
+   "path": "PRIVATE/x.txt",
+   "private": true
+  },
+  {
+   "path": "a/private/b.md",
+   "private": true
+  },
+  {
+   "path": "a/b/../c.md",
+   "private": true
+  },
+  {
+   "path": "..\\private\\x",
+   "private": true
+  },
+  {
+   "path": "redaction-terms.json.bak",
+   "private": true
+  },
+  {
+   "path": "config/redaction-terms.json",
+   "private": true
+  },
+  {
+   "path": "x.private.json",
+   "private": true
+  },
+  {
+   "path": "sub/a.Private.JSON.orig",
+   "private": true
+  },
+  {
+   "path": "private.json",
+   "private": true
+  },
+  {
+   "path": "examples/redaction-terms.example.json",
+   "private": false
+  },
+  {
+   "path": "shadowclone/private_config.py",
+   "private": false
+  },
+  {
+   "path": "tests/test_private_config.py",
+   "private": false
+  },
+  {
+   "path": "docs/privacy.md",
+   "private": false
+  },
+  {
+   "path": "private_notes/x.md",
+   "private": false
+  },
+  {
+   "path": "./README.md",
+   "private": false
+  },
+  {
+   "path": "",
+   "private": false
+  },
+  {
+   "path": "a/./b.md",
+   "private": false
+  },
+  {
+   "path": "private./x",
+   "private": true
+  },
+  {
+   "path": "private /x",
+   "private": true
+  },
+  {
+   "path": "\uff50rivate/x",
+   "private": true
+  },
+  {
+   "path": "pri\u200bvate/x",
+   "private": true
+  },
+  {
+   "path": "redaction-terms.json.",
+   "private": true
+  },
+  {
+   "path": "\uff0e\uff0e/x",
+   "private": true
+  },
+  {
+   "path": "docs/private-notes.md",
+   "private": false
+  },
+  {
+   "path": "privates/x",
+   "private": false
+  }
+ ]
+}

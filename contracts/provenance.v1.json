@@ -1,0 +1,17 @@
+{
+ "contract": "provenance.v1",
+ "description": "Provenance claims carried in a note (usually the Handoff) inside a fenced block with info string 'provenance', one JSON object per line. A claim is fresh only while the notes manifest lists its source with the same sha256, the file (when read) still hashes the same, it has not expired and it is not dated in the future. Checked by tools/provenance.py (ShadowClone: shadowclone/provenance.py) through contracts_check.py --provenance.",
+ "fence": "provenance",
+ "fields": {
+  "claim": "one line, 1-500 characters; a statement, not an instruction",
+  "source": "relative POSIX path as listed in manifest.sha256; no '..', no private path",
+  "run_id": "null or [A-Za-z0-9._-]{1,128}; the ShadowClone run id when the claim comes from a run export",
+  "sha256": "64 lowercase hex digits of the source file when the claim was made",
+  "retrieved_at": "UTC YYYY-MM-DDTHH:MM:SSZ",
+  "expires": "null or a later UTC YYYY-MM-DDTHH:MM:SSZ"
+ },
+ "statuses": ["fresh", "unknown_source", "stale", "file_mismatch", "expired", "future_dated"],
+ "limits": {"max_claims": 200, "max_claim_chars": 500, "max_source_chars": 300, "max_block_bytes": 65536, "clock_skew_minutes": 5},
+ "exit_codes": {"0": "every claim fresh", "1": "at least one claim not fresh", "2": "malformed block, claim, manifest or arguments"},
+ "trust": "A claim never overrides the Soul, Corrections or the owner. A non-fresh claim is re-checked against its source or dropped before the next Handoff; it is not repeated as fact."
+}

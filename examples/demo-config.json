@@ -1,0 +1,39 @@
+{
+  "schema_version": "shadowclone.config.v1",
+  "comment": "Offline demo. The only readable node is the synthetic fixture directory. Future nodes stay unimplemented.",
+  "live_calls_enabled": false,
+  "note_writer_enabled": false,
+  "shell_enabled": false,
+  "url_fetch_enabled": false,
+  "model": {
+    "provider": "",
+    "base_url": "",
+    "model_name": "",
+    "comment": "Unset provider slot. The demo does not call a model."
+  },
+  "limits": {
+    "max_artifact_bytes": 1048576,
+    "read_timeout_seconds": 2
+  },
+  "nodes": [
+    {
+      "id": "fixture-local",
+      "transport": "local-fixture",
+      "available": true,
+      "root": "fixtures/demo",
+      "comment": "Synthetic files shipped in this repository. This is not a remote node."
+    },
+    {
+      "id": "agent-host",
+      "transport": "unimplemented",
+      "available": false,
+      "comment": "Future agent host. hardware listed in the private config. Not contacted."
+    },
+    {
+      "id": "workstation",
+      "transport": "unimplemented",
+      "available": false,
+      "comment": "Future workstation. hardware listed in the private config. Not contacted."
+    }
+  ]
+}
